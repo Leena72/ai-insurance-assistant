@@ -1,9 +1,38 @@
+
+# Node dependencies
 node_modules/
+
+# Environment variables
 .env
-.chroma/
-coverage/
-logs/
-data/processed/embeddings.json
+.env.*
+
+# Python virtual environments
 .venv/
+venv/
 .chroma-venv/
+
+# Chroma vector database
 .chroma/
+chroma_db/
+chroma_data/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Test coverage
+coverage/
+
+# Logs
+logs/
+*.log
+
+# Generated embeddings
+data/processed/embeddings.json
+
+# Build files
+dist/
+build/
+
+# OS files
+.DS_Store
