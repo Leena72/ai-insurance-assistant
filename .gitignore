@@ -1,0 +1,9 @@
+node_modules/
+.env
+.chroma/
+coverage/
+logs/
+data/processed/embeddings.json
+.venv/
+.chroma-venv/
+.chroma/

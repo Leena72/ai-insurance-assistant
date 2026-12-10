@@ -1,0 +1,65 @@
+# Start with:  docker compose up --build
+# Requires a filled-in .env in this folder (see the commands in the README note
+# printed by the assistant). .env is read at run time and is not baked into the image.
+
+services:
+  chroma:
+    image: chromadb/chroma:1.3.0
+    volumes:
+      # Chroma 1.x stores its database in /data. This volume keeps it across restarts.
+      - chroma-data:/data
+    ports:
+      # 8001 on the machine, because a local Chroma server may already use 8000.
+      - "127.0.0.1:8001:8000"
+    # The Chroma image has no Python or curl. Bash can open the heartbeat directly.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - "exec 3<>/dev/tcp/127.0.0.1/8000 && printf 'GET /api/v2/heartbeat HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  app:
+    build: .
+    env_file: .env
+    extra_hosts:
+      # Lets the container reach Ollama running on this machine (not inside Docker).
+      - "host.docker.internal:host-gateway"
+    environment:
+      # Inside the Compose network the database is the "chroma" service, not localhost.
+      CHROMA_URL: http://chroma:8000
+      # A container is a deployment: all three team keys are required.
+      NODE_ENV: production
+      # Local models only. These override .env so an OpenAI key is never required.
+      EMBEDDING_PROVIDER: ollama
+      EMBEDDING_MODEL: nomic-embed-text
+      LLM_PROVIDER: ollama
+      LLM_MODEL: llama3.1
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      # Index into Chroma on startup when the collection is empty.
+      # Set to "false" to start without indexing. Set REINDEX=true to rebuild it.
+      AUTO_INDEX: "true"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      chroma:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3000/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 120s
+    restart: on-failure
+
+volumes:
+  chroma-data:

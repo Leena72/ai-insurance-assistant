@@ -1,0 +1,45 @@
+{
+  "name": "secure-knowledge-assistant",
+  "version": "1.0.0",
+  "description": "Secure Knowledge Assistant: team-based RAG over company documents with a REST API and an MCP server.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "mcp": "node src/mcp/server.js",
+    "evaluate": "node scripts/evaluate.js",
+    "evaluate:live": "node scripts/evaluate.js --live",
+    "ingest": "node src/retrieval/injest.js",
+    "keys:generate": "node scripts/generateKeys.js",
+    "keys:hash": "node scripts/hashKey.js",
+    "embed": "node src/embeddings/embed.js",
+    "index": "node src/vectorstore/syncChroma.js",
+    "compare-chunking": "node src/retrieval/compareChunking.js",
+    "test": "jest"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "directories": {
+    "test": "tests"
+  },
+  "dependencies": {
+    "chromadb": "3.5.0",
+    "dotenv": "16.4.7",
+    "express": "4.21.2",
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "supertest": "7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  }
+}
