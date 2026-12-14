@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secure Knowledge Assistant</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Secure Knowledge Assistant</h1>
+      <p class="tagline">Answers from internal documents, with citations. What you can see depends on your API key.</p>
+    </header>
+
+    <main class="layout">
+      <aside class="panel" aria-labelledby="identity-title">
+        <h2 id="identity-title">Demo identity</h2>
+        <p class="note">
+          For local demonstration only. The server decides what you may read from the
+          <strong>API key</strong>, never from this menu. The menu only chooses which key your browser sends.
+        </p>
+
+        <label for="team">Team key to use</label>
+        <select id="team">
+          <option value="hr">HR</option>
+          <option value="finance">Finance</option>
+          <option value="general" selected>General</option>
+        </select>
+
+        <label for="apikey">API key for this team</label>
+        <input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key here" />
+        <p id="key-status" class="status" role="status">No key entered for this team.</p>
+        <button id="clear-keys" type="button" class="secondary">Forget all keys</button>
+        <p class="note small">Keys are kept in this page's memory only. Reloading the page forgets them.</p>
+
+        <h2>Try a question</h2>
+        <ul id="examples" class="examples"></ul>
+      </aside>
+
+      <section class="chat" aria-labelledby="chat-title">
+        <div class="chat-head">
+          <h2 id="chat-title">Conversation</h2>
+          <button id="clear-chat" type="button" class="secondary">Clear chat</button>
+        </div>
+
+        <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions">
+          <p id="empty" class="empty">Ask a question about company policy. Every answer shows the document and section it came from.</p>
+        </div>
+
+        <form id="ask-form" class="ask" autocomplete="off">
+          <label for="question" class="visually-hidden">Your question</label>
+          <textarea id="question" rows="2" maxlength="1000" placeholder="Type your question. Enter sends, Shift+Enter adds a new line."></textarea>
+          <div class="ask-row">
+            <span id="counter" class="counter" aria-hidden="true">0 / 1000</span>
+            <button id="send" type="submit">Ask</button>
+          </div>
+        </form>
+      </section>
+    </main>

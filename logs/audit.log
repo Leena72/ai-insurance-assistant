@@ -1,0 +1,11 @@
+{"timestamp":"2026-12-10T09:28:55.837Z","event":"api_call","endpoint":"POST /ask","team":"general","keyId":"general","query":"What are the office hours?","outcome":"answered","status":200,"resultCount":2}
+{"timestamp":"2026-12-10T15:02:48.411Z","event":"api_call","endpoint":"POST /ask","team":"finance","keyId":"finance","query":"How many days of annual leave do employees get?","outcome":"answered","status":200,"resultCount":1}
+{"timestamp":"2026-12-10T15:05:14.781Z","event":"api_call","endpoint":"POST /ask","team":"hr","keyId":"hr","query":"What are the office hours?","outcome":"answered","status":200,"resultCount":2}
+{"timestamp":"2026-12-10T16:40:33.842Z","event":"api_call","endpoint":"POST /ask","team":"general","keyId":"general","query":"What is the salary range for Band C?","outcome":"refused","reason":"not_answerable","status":200,"resultCount":0}
+{"timestamp":"2026-12-10T16:41:25.562Z","event":"api_call","endpoint":"POST /ask","team":"general","keyId":"general","query":"Probation for a people manager","outcome":"answered","status":200,"resultCount":1}
+{"timestamp":"2026-12-10T16:42:13.958Z","event":"api_call","endpoint":"POST /ask","team":"general","keyId":"general","query":"Working From Another Country","outcome":"answered","status":200,"resultCount":1}
+{"timestamp":"2026-12-10T16:47:21.964Z","event":"api_call","endpoint":"POST /ask","team":"finance","keyId":"finance","query":"Purchases of 7,500 USD must be approved","outcome":"answered","status":200,"resultCount":1}
+{"timestamp":"2026-12-10T16:48:08.893Z","event":"api_call","endpoint":"POST /ask","team":"finance","keyId":"finance","query":"Business class is permitted for flights","outcome":"answered","status":200,"resultCount":1}
+{"timestamp":"2026-12-10T16:48:42.952Z","event":"api_call","endpoint":"POST /ask","team":"finance","keyId":"finance","query":"How long must passwords be?","outcome":"answered","status":200,"resultCount":1}
+{"timestamp":"2026-12-10T16:49:16.649Z","event":"api_call","endpoint":"POST /ask","team":"finance","keyId":"finance","query":"How many days of annual leave do employees get?","outcome":"answered","status":200,"resultCount":1}
+{"timestamp":"2026-12-10T16:52:41.765Z","event":"api_call","endpoint":"POST /ask","team":"hr","keyId":"hr","query":"What is the salary range for Band C?","outcome":"answered","status":200,"resultCount":1}
